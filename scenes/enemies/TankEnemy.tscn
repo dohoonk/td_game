@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://tank_enemy"]
+
+[ext_resource type="Script" path="res://scripts/enemies/TankEnemy.gd" id="1_tank"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 25.0
+height = 60.0
+
+[node name="TankEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_tank")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.4, 0.4, 0.5, 1)
+polygon = PackedVector2Array(-25, 30, 25, 30, 22, -20, -22, -20)
+
+[node name="Armor" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.5, 0.5, 0.6, 1)
+polygon = PackedVector2Array(-20, 25, 20, 25, 18, -15, -18, -15)
+
+[node name="Head" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.55, 0.55, 0.65, 1)
+polygon = PackedVector2Array(-15, -20, 15, -20, 12, -40, -12, -40)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -30.0
+offset_top = -55.0
+offset_right = 30.0
+offset_bottom = -45.0
+value = 100.0
+show_percentage = false
+

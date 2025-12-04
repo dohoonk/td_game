@@ -1,0 +1,114 @@
+[gd_scene load_steps=2 format=3 uid="uid://level1"]
+
+[sub_resource type="Curve2D" id="Curve2D_path1"]
+_data = {
+"points": PackedVector2Array(-100, 0, 0, 0, 0, 200, 0, 0, 0, 0, 200, 200, 0, 0, 0, 0, 400, 200, 0, 0, 0, 0, 400, 500, 0, 0, 0, 0, 200, 500, 0, 0, 0, 0, 200, 800, 0, 0, 0, 0, 600, 800, 0, 0, 0, 0, 600, 1100, 0, 0, 0, 0, 400, 1100, 0, 0, 0, 0, 400, 1400, 0, 0, 0, 0, 700, 1400, 0, 0, 0, 0, 700, 1700, 0, 0, 0, 0, 300, 1700, 0, 0, 0, 0, 300, 2000)
+}
+point_count = 16
+
+[node name="Level1" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1080.0
+offset_bottom = 1920.0
+color = Color(0.15, 0.2, 0.15, 1)
+
+[node name="PathVisual" type="Node2D" parent="."]
+
+[node name="PathLine" type="Line2D" parent="PathVisual"]
+points = PackedVector2Array(0, 200, 200, 200, 400, 200, 400, 500, 200, 500, 200, 800, 600, 800, 600, 1100, 400, 1100, 400, 1400, 700, 1400, 700, 1700, 300, 1700, 300, 2000)
+width = 60.0
+default_color = Color(0.3, 0.25, 0.2, 1)
+joint_mode = 1
+begin_cap_mode = 1
+end_cap_mode = 1
+
+[node name="PathOutline" type="Line2D" parent="PathVisual"]
+points = PackedVector2Array(0, 200, 200, 200, 400, 200, 400, 500, 200, 500, 200, 800, 600, 800, 600, 1100, 400, 1100, 400, 1400, 700, 1400, 700, 1700, 300, 1700, 300, 2000)
+width = 70.0
+default_color = Color(0.4, 0.35, 0.3, 1)
+joint_mode = 1
+begin_cap_mode = 1
+end_cap_mode = 1
+
+[node name="EnemyPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_path1")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="EnemyPath"]
+loop = false
+
+[node name="BuildZones" type="Node2D" parent="."]
+
+[node name="Zone1" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(50, 50, 180, 50, 180, 180, 50, 180)
+
+[node name="Zone2" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(500, 50, 650, 50, 650, 180, 500, 180)
+
+[node name="Zone3" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(500, 280, 650, 280, 650, 420, 500, 420)
+
+[node name="Zone4" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(50, 580, 180, 580, 180, 720, 50, 720)
+
+[node name="Zone5" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(700, 580, 900, 580, 900, 720, 700, 720)
+
+[node name="Zone6" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(700, 900, 900, 900, 900, 1050, 700, 1050)
+
+[node name="Zone7" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(50, 1180, 200, 1180, 200, 1350, 50, 1350)
+
+[node name="Zone8" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(500, 1200, 650, 1200, 650, 1350, 500, 1350)
+
+[node name="Zone9" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(800, 1480, 1000, 1480, 1000, 1650, 800, 1650)
+
+[node name="Zone10" type="Polygon2D" parent="BuildZones"]
+color = Color(0.2, 0.35, 0.2, 0.5)
+polygon = PackedVector2Array(50, 1780, 250, 1780, 250, 1900, 50, 1900)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, 200)
+
+[node name="EndPoint" type="Marker2D" parent="."]
+position = Vector2(300, 2000)
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="Tree1" type="Polygon2D" parent="Decorations"]
+position = Vector2(850, 300)
+color = Color(0.2, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-30, 0, 30, 0, 0, -60)
+
+[node name="Tree2" type="Polygon2D" parent="Decorations"]
+position = Vector2(100, 950)
+color = Color(0.2, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-25, 0, 25, 0, 0, -50)
+
+[node name="Tree3" type="Polygon2D" parent="Decorations"]
+position = Vector2(950, 1200)
+color = Color(0.2, 0.5, 0.2, 1)
+polygon = PackedVector2Array(-35, 0, 35, 0, 0, -70)
+
+[node name="Rock1" type="Polygon2D" parent="Decorations"]
+position = Vector2(750, 150)
+color = Color(0.4, 0.4, 0.45, 1)
+polygon = PackedVector2Array(-20, 10, 20, 10, 15, -15, -15, -15)
+
+[node name="Rock2" type="Polygon2D" parent="Decorations"]
+position = Vector2(300, 1050)
+color = Color(0.4, 0.4, 0.45, 1)
+polygon = PackedVector2Array(-15, 8, 15, 8, 12, -12, -12, -12)
+

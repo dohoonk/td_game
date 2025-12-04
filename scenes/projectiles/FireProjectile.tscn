@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://fire_projectile"]
+
+[ext_resource type="Script" path="res://scripts/projectiles/ProjectileBase.gd" id="1_proj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 8.0
+
+[node name="FireProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_proj")
+speed = 350.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hit")
+
+[node name="Sprite" type="Polygon2D" parent="."]
+color = Color(1, 0.4, 0, 1)
+polygon = PackedVector2Array(-6, 6, 6, 6, 4, -8, -4, -8)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(1, 0.7, 0, 1)
+polygon = PackedVector2Array(-3, 4, 3, 4, 2, -5, -2, -5)
+
+[node name="Trail" type="Polygon2D" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+color = Color(1, 0.5, 0, 0.5)
+polygon = PackedVector2Array(-4, 6, 4, 6, 2, 15, -2, 15)
+

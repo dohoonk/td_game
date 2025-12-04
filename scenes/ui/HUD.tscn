@@ -1,0 +1,134 @@
+[gd_scene load_steps=2 format=3 uid="uid://hud_scene"]
+
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1_hud"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="GoldPanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GoldLabel" type="Label" parent="TopBar/GoldPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Gold: 500"
+horizontal_alignment = 1
+
+[node name="FirePanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FireEssenceLabel" type="Label" parent="TopBar/FirePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "Fire: 0"
+horizontal_alignment = 1
+
+[node name="WaterPanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WaterEssenceLabel" type="Label" parent="TopBar/WaterPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.6, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Water: 0"
+horizontal_alignment = 1
+
+[node name="EarthPanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EarthEssenceLabel" type="Label" parent="TopBar/EarthPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.5, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "Earth: 0"
+horizontal_alignment = 1
+
+[node name="WavePanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WaveLabel" type="Label" parent="TopBar/WavePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Wave: 1"
+horizontal_alignment = 1
+
+[node name="TowerShop" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -300.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="ShopLabel" type="Label" parent="TowerShop"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "BUILD TOWER"
+horizontal_alignment = 1
+
+[node name="FireButton" type="Button" parent="TowerShop"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "Fire (100g)"
+
+[node name="WaterButton" type="Button" parent="TowerShop"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.6, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Water (100g)"
+
+[node name="EarthButton" type="Button" parent="TowerShop"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.5, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Earth (120g)"
+
+[node name="StartWaveButton" type="Button" parent="TowerShop"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "START WAVE"
+
+[node name="LivesLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 70.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+text = "Lives: 20"
+horizontal_alignment = 2
+

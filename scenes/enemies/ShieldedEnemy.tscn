@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://shielded_enemy"]
+
+[ext_resource type="Script" path="res://scripts/enemies/ShieldedEnemy.gd" id="1_shielded"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 18.0
+height = 45.0
+
+[node name="ShieldedEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_shielded")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.5, 0.5, 0.7, 1)
+polygon = PackedVector2Array(-18, 22, 18, 22, 15, -18, -15, -18)
+
+[node name="Head" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.55, 0.55, 0.75, 1)
+polygon = PackedVector2Array(-12, -18, 12, -18, 10, -35, -10, -35)
+
+[node name="Shield" type="Polygon2D" parent="Sprite2D"]
+modulate = Color(0.5, 0.8, 1, 0.5)
+color = Color(0.4, 0.7, 1, 0.5)
+polygon = PackedVector2Array(-25, 30, 25, 30, 22, -40, -22, -40)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -22.0
+offset_top = -55.0
+offset_right = 22.0
+offset_bottom = -47.0
+value = 100.0
+show_percentage = false
+

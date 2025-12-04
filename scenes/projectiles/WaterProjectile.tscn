@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://water_projectile"]
+
+[ext_resource type="Script" path="res://scripts/projectiles/ProjectileBase.gd" id="1_proj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 10.0
+
+[node name="WaterProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_proj")
+speed = 300.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hit")
+
+[node name="Sprite" type="Polygon2D" parent="."]
+color = Color(0.3, 0.5, 1, 1)
+polygon = PackedVector2Array(-8, 5, 8, 5, 6, -8, 0, -12, -6, -8)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(0.5, 0.7, 1, 1)
+polygon = PackedVector2Array(-4, 3, 4, 3, 3, -5, 0, -8, -3, -5)
+
+[node name="Splash" type="Polygon2D" parent="."]
+modulate = Color(1, 1, 1, 0.4)
+color = Color(0.4, 0.6, 1, 0.4)
+polygon = PackedVector2Array(-10, 8, 10, 8, 8, 2, -8, 2)
+

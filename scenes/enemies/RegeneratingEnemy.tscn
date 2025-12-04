@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://regenerating_enemy"]
+
+[ext_resource type="Script" path="res://scripts/enemies/RegeneratingEnemy.gd" id="1_regen"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 18.0
+height = 45.0
+
+[node name="RegeneratingEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_regen")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.2, 0.6, 0.3, 1)
+polygon = PackedVector2Array(-18, 22, 18, 22, 15, -18, -15, -18)
+
+[node name="HeartCore" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.3, 0.8, 0.4, 1)
+polygon = PackedVector2Array(-8, 10, 8, 10, 6, -8, -6, -8)
+
+[node name="Head" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.25, 0.7, 0.35, 1)
+polygon = PackedVector2Array(-12, -18, 12, -18, 10, -35, -10, -35)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -22.0
+offset_top = -50.0
+offset_right = 22.0
+offset_bottom = -42.0
+value = 100.0
+show_percentage = false
+

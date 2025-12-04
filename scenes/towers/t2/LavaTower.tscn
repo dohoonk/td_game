@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3 uid="uid://lava_tower_t2"]
+
+[ext_resource type="Script" path="res://scripts/towers/t2/LavaTower.gd" id="1_lava"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 180.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_click"]
+radius = 35.0
+
+[node name="LavaTower" type="Node2D"]
+script = ExtResource("1_lava")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+
+[node name="Base" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.3, 0.2, 0.15, 1)
+polygon = PackedVector2Array(-50, 45, 50, 45, 42, -25, -42, -25)
+
+[node name="LavaPool" type="Polygon2D" parent="Sprite2D"]
+color = Color(1, 0.4, 0, 1)
+polygon = PackedVector2Array(-45, 50, 45, 50, 40, 35, -40, 35)
+
+[node name="Turret" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.5, 0.3, 0.2, 1)
+polygon = PackedVector2Array(-20, -25, 20, -25, 14, -60, -14, -60)
+
+[node name="Flame1" type="Polygon2D" parent="Sprite2D"]
+color = Color(1, 0.5, 0, 1)
+polygon = PackedVector2Array(-10, -60, 0, -85, 10, -60)
+
+[node name="Flame2" type="Polygon2D" parent="Sprite2D"]
+color = Color(1, 0.3, 0, 1)
+polygon = PackedVector2Array(-5, -70, 0, -95, 5, -70)
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_range")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_click")
+
+[node name="Highlight" type="Sprite2D" parent="."]
+visible = false
+
+[node name="Circle" type="Polygon2D" parent="Highlight"]
+color = Color(1, 1, 0, 0.3)
+polygon = PackedVector2Array(-45, -45, 45, -45, 45, 45, -45, 45)
+

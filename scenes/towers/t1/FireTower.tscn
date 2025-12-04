@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3 uid="uid://fire_tower_t1"]
+
+[ext_resource type="Script" path="res://scripts/towers/t1/FireTower.gd" id="1_fire"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_click"]
+radius = 30.0
+
+[node name="FireTower" type="Node2D"]
+script = ExtResource("1_fire")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.3, 0.2, 1)
+scale = Vector2(0.5, 0.5)
+
+[node name="Base" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.8, 0.2, 0.1, 1)
+polygon = PackedVector2Array(-40, 40, 40, 40, 30, -20, -30, -20)
+
+[node name="Turret" type="Polygon2D" parent="Sprite2D"]
+color = Color(1, 0.4, 0.2, 1)
+polygon = PackedVector2Array(-15, -20, 15, -20, 10, -60, -10, -60)
+
+[node name="Flame" type="Polygon2D" parent="Sprite2D"]
+color = Color(1, 0.6, 0, 1)
+polygon = PackedVector2Array(-8, -60, 8, -60, 5, -80, 0, -90, -5, -80)
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_range")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_click")
+
+[node name="Highlight" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 0, 0.5)
+scale = Vector2(1.2, 1.2)
+
+[node name="Circle" type="Polygon2D" parent="Highlight"]
+color = Color(1, 1, 0, 0.3)
+polygon = PackedVector2Array(-35, -35, 35, -35, 35, 35, -35, 35)
+

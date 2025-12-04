@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3 uid="uid://water_tower_t1"]
+
+[ext_resource type="Script" path="res://scripts/towers/t1/WaterTower.gd" id="1_water"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 220.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_click"]
+radius = 30.0
+
+[node name="WaterTower" type="Node2D"]
+script = ExtResource("1_water")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.3, 0.5, 1, 1)
+scale = Vector2(0.5, 0.5)
+
+[node name="Base" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.2, 0.4, 0.8, 1)
+polygon = PackedVector2Array(-40, 40, 40, 40, 35, -15, -35, -15)
+
+[node name="Turret" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.3, 0.6, 1, 1)
+polygon = PackedVector2Array(-12, -15, 12, -15, 8, -55, -8, -55)
+
+[node name="Drop" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.5, 0.8, 1, 1)
+polygon = PackedVector2Array(0, -70, -10, -55, 10, -55)
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_range")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_click")
+
+[node name="Highlight" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 0, 0.5)
+scale = Vector2(1.2, 1.2)
+
+[node name="Circle" type="Polygon2D" parent="Highlight"]
+color = Color(1, 1, 0, 0.3)
+polygon = PackedVector2Array(-35, -35, 35, -35, 35, 35, -35, 35)
+

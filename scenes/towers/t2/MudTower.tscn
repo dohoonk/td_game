@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://mud_tower_t2"]
+
+[ext_resource type="Script" path="res://scripts/towers/t2/MudTower.gd" id="1_mud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_click"]
+radius = 35.0
+
+[node name="MudTower" type="Node2D"]
+script = ExtResource("1_mud")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+
+[node name="Base" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.4, 0.3, 0.25, 1)
+polygon = PackedVector2Array(-50, 45, 50, 45, 45, -20, -45, -20)
+
+[node name="MudPool" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.35, 0.25, 0.2, 1)
+polygon = PackedVector2Array(-55, 50, 55, 50, 50, 35, -50, 35)
+
+[node name="Turret" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.5, 0.4, 0.3, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 15, -55, -15, -55)
+
+[node name="Rock" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.55, 0.45, 0.35, 1)
+polygon = PackedVector2Array(-10, -55, 10, -55, 5, -75, -5, -75)
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_range")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_click")
+
+[node name="Highlight" type="Sprite2D" parent="."]
+visible = false
+
+[node name="Circle" type="Polygon2D" parent="Highlight"]
+color = Color(1, 1, 0, 0.3)
+polygon = PackedVector2Array(-45, -45, 45, -45, 45, 45, -45, 45)
+

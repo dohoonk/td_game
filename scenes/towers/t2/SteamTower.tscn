@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://steam_tower_t2"]
+
+[ext_resource type="Script" path="res://scripts/towers/t2/SteamTower.gd" id="1_steam"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 250.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_click"]
+radius = 35.0
+
+[node name="SteamTower" type="Node2D"]
+script = ExtResource("1_steam")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+
+[node name="Base" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.6, 0.5, 0.7, 1)
+polygon = PackedVector2Array(-50, 45, 50, 45, 40, -25, -40, -25)
+
+[node name="Turret" type="Polygon2D" parent="Sprite2D"]
+color = Color(0.7, 0.6, 0.8, 1)
+polygon = PackedVector2Array(-18, -25, 18, -25, 12, -65, -12, -65)
+
+[node name="Steam1" type="Polygon2D" parent="Sprite2D"]
+modulate = Color(1, 1, 1, 0.7)
+color = Color(0.9, 0.9, 1, 0.8)
+polygon = PackedVector2Array(-15, -65, -5, -85, 5, -65)
+
+[node name="Steam2" type="Polygon2D" parent="Sprite2D"]
+modulate = Color(1, 1, 1, 0.5)
+color = Color(0.9, 0.9, 1, 0.6)
+polygon = PackedVector2Array(0, -70, 10, -90, 20, -70)
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_range")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_click")
+
+[node name="Highlight" type="Sprite2D" parent="."]
+visible = false
+
+[node name="Circle" type="Polygon2D" parent="Highlight"]
+color = Color(1, 1, 0, 0.3)
+polygon = PackedVector2Array(-45, -45, 45, -45, 45, 45, -45, 45)
+
